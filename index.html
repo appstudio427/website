@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App Studio 427</title>
+<meta name="claude:search" content="A showcase website for App Studio 427 and the apps and games it has built for the Apple App Store, Google Play and the Microsoft Store. Each app has its own colour band with its icon, description, features, the stores it is built for and a sideways gallery of store screenshots. Read-only, like a studio portfolio or app catalogue.">
+<meta name="description" content="Apps and games from App Studio 427: Teeter Blocks, Snowballers, On-Call Ringer and Agent Deck: AI Command Center.">
+<link rel="icon" type="image/png" sizes="32x32" href="images/logo-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="images/logo-192.png">
+<link rel="apple-touch-icon" href="images/logo-180.png">
+<meta name="theme-color" content="#0b1424">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a small studio's portfolio, proud and plain-spoken
+   IDEA a store shelf: each app is a box on the shelf, then its own full-colour aisle below
+   PICTURE the four apps standing side by side as framed screens, each on its own colour, linking to its aisle
+   COLOUR studio ground white / near-black; every app band keeps its own world: Teeter plum-night, Snowballers winter blue, On-Call navy + amber, Agent Deck graphite + periwinkle
+   TYPE Outfit 700/800 for names, Inter for text
+   LAYOUT laptop: title across the top, four shelf tiles beneath, then one band per app (text left, gallery right); phone: title, 2x2 shelf, bands stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f14);--ink:light-dark(#12151c,#eef0f5);--soft:light-dark(#4a5263,#a9b0c0);--line:light-dark(#e3e6ec,#262a35)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Outfit,Inter,system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:0;z-index:10;color-scheme:dark;color:#f2fbff;background:rgba(15,27,48,.81);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid #1d4f66}
+header.top nav a{color:#a9c4dc}
+header.top nav a:hover,header.top nav a:focus-visible{color:#f2fbff;background:rgba(127,240,255,.12)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;font:700 19px/1 Outfit,sans-serif;text-decoration:none;margin-right:auto}
+.mark{width:40px;height:40px;border-radius:10px;flex:none}
+.about .logo{width:clamp(96px,12vw,140px);height:auto;border-radius:24px;margin-bottom:20px;box-shadow:0 10px 28px rgba(0,0,0,.3)}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{text-decoration:none;font-size:15px;font-weight:500;padding:10px 12px;border-radius:10px;color:var(--soft)}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--line)}
+a:focus-visible,button:focus-visible{outline:3px solid #7b8cff;outline-offset:2px}
+.hero{color-scheme:dark;color:#eaf6ff;background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(26,140,255,.22),transparent 70%),linear-gradient(rgba(70,150,200,.07) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(70,150,200,.07) 1px,transparent 1px) 0 0/40px 40px,#0a1222;border-bottom:1px solid #1d4f66}
+.hero h1{font-size:clamp(34px,5.2vw,56px);font-weight:800;max-width:18ch;color:#f2fbff}
+.hero .rule{display:flex;align-items:center;gap:10px;margin-top:18px}
+.hero .rule i{display:block;width:120px;height:6px;border-radius:3px;background:linear-gradient(90deg,#2a9fc0,#1a8cff)}
+.hero .rule b{display:block;width:8px;height:8px;border-radius:50%;background:#7ff0ff}
+.hero p{font-size:clamp(17px,1.6vw,19px);color:#a9c4dc;max-width:60ch;margin:16px 0 0}
+.hero .tile{box-shadow:0 0 0 1px rgba(127,240,255,.18),0 16px 36px rgba(0,0,0,.45)}
+.hero .tile:focus-visible{outline-color:#7ff0ff}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);margin-top:clamp(28px,4vw,48px)}
+.tile{position:relative;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;text-decoration:none;color:#fff;background:var(--c);aspect-ratio:3/4;transition:transform .25s ease}
+.tile:hover{transform:translateY(-6px)}
+.tile .shot{flex:1;position:relative;overflow:hidden}
+.tile .shot img{position:absolute;left:50%;top:22px;width:76%;transform:translateX(-50%);border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.tile .shot img.wide{width:150%;top:30px;left:6%;transform:none}
+.tile .shot.icon{display:grid;place-items:center}
+.tile .shot.icon img{position:static;transform:none;width:58%;box-shadow:none;border-radius:0}
+.tile .cap{display:flex;align-items:center;gap:10px;padding:14px 16px;background:rgba(0,0,0,.35)}
+.tile .cap img{width:36px;height:36px;border-radius:9px;flex:none}
+.tile .cap b{font:700 17px/1.1 Outfit,sans-serif}
+.tile .cap span{display:block;font-size:13px;opacity:.85}
+.app{color:var(--t);background:var(--c)}
+.app .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);align-items:start}
+.app .head{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.app .head img{width:72px;height:72px;border-radius:18px;flex:none;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.app h2{font-size:clamp(32px,4vw,46px);font-weight:800}
+.app .kind{font-size:15px;opacity:.85;margin-top:4px}
+.app .lede{font-size:clamp(18px,1.7vw,21px);font-weight:500;line-height:1.45;margin:0 0 14px;color:var(--a)}
+.app p{margin:0 0 14px;max-width:62ch}
+.app ul{margin:6px 0 18px;padding:0;list-style:none;display:grid;gap:8px}
+.app li{position:relative;padding-left:22px}
+.app li::before{content:"";position:absolute;left:2px;top:.62em;width:9px;height:9px;border-radius:3px;background:var(--a)}
+.stores{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.store{font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--t) 35%,transparent);white-space:nowrap}
+a.store{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 18px;background:var(--a);border-color:var(--a);color:var(--c);text-decoration:none}
+a.store:hover{filter:brightness(1.08)}
+a.store:focus-visible{outline-color:var(--t)}
+.store.soon{border-style:dashed;opacity:.85;font-weight:500}
+.note{font-size:13px;opacity:.8;margin-top:16px}
+.gal{position:relative}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.strip figure{margin:0;flex:none;scroll-snap-align:start;width:clamp(200px,24vw,260px)}
+.strip.land figure{width:min(100%,640px)}
+.strip img{border-radius:16px;width:100%;height:auto;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.strip figcaption{font-size:14px;opacity:.85;margin-top:8px}
+.ctl{display:flex;gap:8px;margin-top:10px}
+.ctl button{width:44px;height:44px;border-radius:12px;border:1px solid color-mix(in srgb,var(--t) 35%,transparent);background:transparent;color:var(--t);font-size:20px;cursor:pointer}
+.ctl button:hover{background:color-mix(in srgb,var(--t) 14%,transparent)}
+.hero-art{border-radius:18px;margin-bottom:20px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.about h2{font-size:clamp(30px,3.6vw,40px);font-weight:800}
+.about p{color:var(--soft);margin:12px 0 0;max-width:60ch}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fact{border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.fact b{display:block;font:800 clamp(28px,3vw,36px)/1.1 Outfit,sans-serif}
+.fact span{color:var(--soft);font-size:15px}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;color:var(--soft);font-size:15px}
+footer small{display:block;font-size:13px;max-width:70ch}
+@media(max-width:900px){.app .wrap{grid-template-columns:minmax(0,1fr)}.about .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){nav a{padding:10px 8px;font-size:14px}.strip figure{width:70vw}.strip.land figure{width:88vw}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile{transition:none}.tile:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img class="mark" src="images/logo-192.png" alt="">App Studio 427</a>
+    <nav aria-label="Apps">
+      <a href="#teeter-blocks">Teeter Blocks</a>
+      <a href="#snowballers">Snowballers</a>
+      <a href="#on-call-ringer">On-Call Ringer</a>
+      <a href="#agent-deck">Agent Deck</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div class="wrap">
+    <h1>Apps and games, made with care by App Studio 427</h1>
+    <div class="rule" aria-hidden="true"><i></i><b></b></div>
+    <p>Two games and two tools, built for the Apple App Store, Google Play and the Microsoft Store. Pick one to see what it does.</p>
+    <div class="shelf">
+      <a class="tile" href="#teeter-blocks" style="--c:#2a1238">
+        <div class="shot"><img src="images/teeter-01-cascade.jpg" alt="" loading="eager"></div>
+        <div class="cap"><img src="images/teeter-icon.png" alt=""><div><b>Teeter Blocks</b><span>Puzzle game</span></div></div>
+      </a>
+      <a class="tile" href="#snowballers" style="--c:#14406e">
+        <div class="shot"><img class="wide" src="images/snow-2.jpg" alt=""></div>
+        <div class="cap"><img src="images/snowballers-icon.png" alt=""><div><b>Snowballers</b><span>Action game</span></div></div>
+      </a>
+      <a class="tile" href="#on-call-ringer" style="--c:#111a2e">
+        <div class="shot"><img src="images/oncall-1.jpg" alt=""></div>
+        <div class="cap"><img src="images/oncall-icon.png" alt=""><div><b>On-Call Ringer</b><span>Utility</span></div></div>
+      </a>
+      <a class="tile" href="#agent-deck" style="--c:#1a1e2e">
+        <div class="shot icon"><img src="images/agentdeck-icon.png" alt=""></div>
+        <div class="cap"><img src="images/agentdeck-icon.png" alt=""><div><b>Agent Deck</b><span>Developer tool</span></div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band app" id="teeter-blocks" style="--c:#1c0d28;--t:#f4eefa;--a:#8fe3ec">
+  <div class="wrap">
+    <div>
+      <div class="head"><img src="images/teeter-icon.png" alt="Teeter Blocks icon"><div><h2>Teeter Blocks</h2><div class="kind">Puzzle game</div></div></div>
+      <p class="lede">Spin the blocks. Keep the tower standing.</p>
+      <p>Pull a coloured block toward a neighbour and the two spin around each other and switch places. When two or more of the same colour touch, they burst, so one good spin can set off chain after chain. But the tower leans as it changes, and the further it leans the more it sways. Cut a chunk loose and it breaks away and shatters.</p>
+      <ul>
+        <li>A balance meter and a ghost needle show where the tower will settle before you commit</li>
+        <li>Collect keystones, brace the tower when it wobbles, and fire stars left by big clears</li>
+        <li>A new Daily Tower every day, the same one for every player</li>
+        <li>Levels, Endless mode and special challenges</li>
+        <li>Touch, mouse or full keyboard controls, with separate music and sound switches</li>
+      </ul>
+      <div class="stores" aria-label="Stores"><a class="store" href="https://apps.apple.com/us/app/teeter-blocks/id6802477873" target="_blank" rel="noopener">Download on the Apple App Store &#8599;</a><span class="store soon">Google Play: Coming Soon</span><span class="store soon">Microsoft Store: Coming Soon</span></div>
+    </div>
+    <div class="gal">
+      <div class="strip" tabindex="0" aria-label="Teeter Blocks screenshots">
+        <figure><img src="images/teeter-01-cascade.jpg" alt="A tower of coloured blocks mid-chain, level 8" loading="lazy"><figcaption>One spin sets off the whole tower</figcaption></figure>
+        <figure><img src="images/teeter-02-lean.jpg" alt="Teeter Blocks tower leaning on its base" loading="lazy"><figcaption>Watch the lean</figcaption></figure>
+        <figure><img src="images/teeter-03-aim.jpg" alt="Aiming a spin with the target ring" loading="lazy"><figcaption>Aim every spin</figcaption></figure>
+        <figure><img src="images/teeter-04-daily.jpg" alt="Daily Tower number 218" loading="lazy"><figcaption>A new tower every day</figcaption></figure>
+        <figure><img src="images/teeter-05-endless.jpg" alt="Endless mode" loading="lazy"><figcaption>Endless mode</figcaption></figure>
+      </div>
+      <div class="ctl"><button type="button" data-dir="-1" aria-label="Previous screenshot">&#8592;</button><button type="button" data-dir="1" aria-label="Next screenshot">&#8594;</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="band app" id="snowballers" style="--c:#0f3560;--t:#f1f7ff;--a:#ffd23f">
+  <div class="wrap">
+    <div>
+      <div class="head"><img src="images/snowballers-icon.png" alt="Snowballers icon"><div><h2>Snowballers</h2><div class="kind">Action game for all ages</div></div></div>
+      <p class="lede">Roll a giant snowball downhill, then out-throw the snow monster.</p>
+      <p>Snowballers is two games about the same snowball. Going down, you're inside it: steer through the trees, pack on snow and try to reach the bottom big enough to bowl the snow monster over. Then he wants a rematch, and that's Snowball Wars, a stand-up throwing duel across a hundred arenas.</p>
+      <ul>
+        <li>1,000 downhill levels, from 5 km up to 104 km long</li>
+        <li>Endless mode, on a hill that keeps getting steeper</li>
+        <li>Snowball Wars: 100 arenas and seven things to throw, from eggs and ice bombs to a photon torpedo</li>
+        <li>Plays fully offline, with touch, keyboard and mouse, or a game controller</li>
+        <li>No accounts, no chat and no personal data; ads are child-directed and never appear during a run</li>
+      </ul>
+      <div class="stores" aria-label="Stores"><span class="store soon">Apple App Store: Coming Soon</span><span class="store soon">Google Play: Coming Soon</span><span class="store soon">Microsoft Store: Coming Soon</span></div>
+    </div>
+    <div class="gal">
+      <div class="strip land" tabindex="0" aria-label="Snowballers screenshots">
+        <figure><img src="images/snow-2.jpg" alt="Rolling a snowball downhill on level 200" loading="lazy"><figcaption>Roll it. Grow it. 1,000 downhill levels.</figcaption></figure>
+        <figure><img src="images/snow-3.jpg" alt="Packing a snowball to throw at the snow monster" loading="lazy"><figcaption>Snowball Wars: seven weapons, 100 arenas</figcaption></figure>
+        <figure><img src="images/snow-1.jpg" alt="Snowballers poster" loading="lazy"><figcaption>Snowballers</figcaption></figure>
+      </div>
+      <div class="ctl"><button type="button" data-dir="-1" aria-label="Previous screenshot">&#8592;</button><button type="button" data-dir="1" aria-label="Next screenshot">&#8594;</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="band app" id="on-call-ringer" style="--c:#0f1729;--t:#eef2fa;--a:#ffb547">
+  <div class="wrap">
+    <div>
+      <div class="head"><img src="images/oncall-icon.png" alt="On-Call Ringer icon"><div><h2>On-Call Ringer</h2><div class="kind">Volume control utility</div></div></div>
+      <p class="lede">Set your ringer volume or vibrate on a schedule, built for on-call work.</p>
+      <p>On-Call Ringer changes your ringer for you, so you don't miss a call on shift or get one in a meeting. A typical day: ringer to 100% at 5:00 PM, down to 50% at 9:00 PM, vibrate only at 7:00 AM.</p>
+      <ul>
+        <li>Any ringer level from 1% to 100%, or vibrate only</li>
+        <li>Repeat by week, month or number of days, like every 3 weeks or the first Monday</li>
+        <li>Start a rotation on any day, with as many schedules as you need</li>
+        <li>Vacation mode pauses everything until a date you choose</li>
+        <li>No account; your schedules never leave your phone</li>
+      </ul>
+      <div class="stores" aria-label="Stores"><span class="store soon">Apple App Store: Coming Soon</span><span class="store soon">Google Play: Coming Soon</span></div>
+      <p class="note">On iPhone, the app works with Apple's Shortcuts app to make each change, and walks you through a one-time setup.</p>
+    </div>
+    <div class="gal">
+      <div class="strip" tabindex="0" aria-label="On-Call Ringer screenshots">
+        <figure><img src="images/oncall-1.jpg" alt="Schedule list showing the next change, vacation mode and three schedules" loading="lazy"><figcaption>Every schedule at a glance</figcaption></figure>
+        <figure><img src="images/oncall-2.jpg" alt="On-Call Ringer screen" loading="lazy"><figcaption>On-Call Ringer</figcaption></figure>
+        <figure><img src="images/oncall-3.jpg" alt="On-Call Ringer screen" loading="lazy"><figcaption>On-Call Ringer</figcaption></figure>
+        <figure><img src="images/oncall-4.jpg" alt="On-Call Ringer screen" loading="lazy"><figcaption>On-Call Ringer</figcaption></figure>
+      </div>
+      <div class="ctl"><button type="button" data-dir="-1" aria-label="Previous screenshot">&#8592;</button><button type="button" data-dir="1" aria-label="Next screenshot">&#8594;</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="band app" id="agent-deck" style="--c:#161a27;--t:#eceefa;--a:#93a0ff">
+  <div class="wrap">
+    <div>
+      <div class="head"><img src="images/agentdeck-icon.png" alt="Agent Deck icon"><div><h2>Agent Deck: AI Command Center</h2><div class="kind">Desktop app for developers</div></div></div>
+      <p class="lede">See every project, terminal, agent and schedule in one place.</p>
+      <p>Agent Deck is a desktop app for organizing your Claude Code work, and following what each session is doing as it happens.</p>
+      <ul>
+        <li>All your projects in one sidebar, each with its own terminals</li>
+        <li>Start, resume and watch Claude Code sessions, with a live map of sessions and their subagents</li>
+        <li>Create agents and link them so work passes from one to the next</li>
+        <li>Schedule prompts, and read a change log of sessions, schedules and git commits for each project</li>
+        <li>Optional Local mode runs open models on your own computer through Ollama</li>
+        <li>No analytics or tracking; its own data stays on your computer</li>
+      </ul>
+      <div class="stores" aria-label="Stores"><a class="store" href="https://apps.microsoft.com/detail/9pmn2n5n2j8z" target="_blank" rel="noopener">Get it from Microsoft &#8599;</a><span class="store soon">Mac App Store: Coming Soon</span></div>
+      <p class="note">Requires Claude Code, an internet connection and a Claude account. Agent Deck is not affiliated with or endorsed by Anthropic; Claude and Claude Code are trademarks of Anthropic.</p>
+    </div>
+    <div class="gal">
+      <svg viewBox="0 0 640 400" role="img" aria-label="Diagram: one Claude Code session linked to three agents" style="width:100%;height:auto;border-radius:18px;background:#0f121c">
+        <defs><radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#93a0ff" stop-opacity=".35"/><stop offset="1" stop-color="#93a0ff" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="180" cy="200" r="120" fill="url(#glow)"/>
+        <g fill="none" stroke="#7b8cff" stroke-width="10" stroke-linecap="round">
+          <path d="M226 200 C300 200 330 95 430 95"/><path d="M226 200 H430"/><path d="M226 200 C300 200 330 305 430 305"/>
+        </g>
+        <circle cx="180" cy="200" r="46" fill="#7b8cff"/><circle cx="180" cy="200" r="22" fill="#0f121c"/>
+        <g stroke="#b9c2ff" stroke-width="3" fill="#232a44">
+          <rect x="442" y="68" width="56" height="56" rx="10"/><rect x="430" y="58" width="56" height="56" rx="10"/>
+          <rect x="442" y="178" width="56" height="56" rx="10"/><rect x="430" y="168" width="56" height="56" rx="10"/>
+          <rect x="442" y="288" width="56" height="56" rx="10"/><rect x="430" y="278" width="56" height="56" rx="10"/>
+        </g>
+        <circle cx="458" cy="86" r="8" fill="#93a0ff"/><circle cx="458" cy="196" r="8" fill="#4fd1b5"/><circle cx="458" cy="306" r="8" fill="#93a0ff"/>
+        <g font-family="Inter,sans-serif" font-size="16" fill="#cfd5f5"><text x="512" y="92">Agent</text><text x="512" y="202">Running</text><text x="512" y="312">Agent</text><text x="180" y="276" text-anchor="middle">Session</text></g>
+      </svg>
+      <p class="note">The Agent Deck icon, drawn large: one session handing work to linked agents.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="wrap">
+    <div>
+      <img class="logo" src="images/logo-512.png" alt="App Studio 427 logo">
+      <h2>About the studio</h2>
+      <p>App Studio 427 is a small independent studio that makes games and everyday tools for phones, tablets and computers. We keep our apps simple to use, honest about what they collect, and safe for the people they're made for.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>4</b><span>Apps and Games</span></div>
+      <div class="fact"><b>7</b><span>Things to Throw in Snowball Wars</span></div>
+      <div class="fact"><b>1,000</b><span>Downhill Levels in Snowballers</span></div>
+      <div class="fact"><b>100</b><span>Arenas in Snowball Wars</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div><b>App Studio 427</b><small>Support: support@appstudio427.com</small></div>
+    <small>App Store and Mac App Store are trademarks of Apple Inc. Google Play is a trademark of Google LLC. Microsoft Store is a trademark of Microsoft. Claude and Claude Code are trademarks of Anthropic.</small>
+  </div>
+</footer>
+
+<script>
+{
+  const step = (strip, dir) => {
+    const figs = [...strip.querySelectorAll('figure')];
+    const left = strip.getBoundingClientRect().left;
+    let i = figs.findIndex(f => f.getBoundingClientRect().left - left > -4);
+    if (i < 0) i = 0;
+    const next = figs[Math.max(0, Math.min(figs.length - 1, i + dir))];
+    strip.scrollTo({ left: next.offsetLeft - figs[0].offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  for (const gal of document.querySelectorAll('.gal')) {
+    const strip = gal.querySelector('.strip');
+    if (!strip) continue;
+    for (const b of gal.querySelectorAll('.ctl button')) b.addEventListener('click', () => step(strip, +b.dataset.dir));
+    strip.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(strip, 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); step(strip, -1); }
+    });
+  }
+}
+</script>
+</body>
+</html>
